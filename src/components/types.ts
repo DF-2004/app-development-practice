@@ -6,7 +6,7 @@ export interface IDailyWeatherInfo {
     weekDay: WEEKDAY
 }
 
-export interface IWeatherPage {
+export interface IWeatherData {
     cityName: string,
     forecast: IDailyWeatherInfo[]
 }

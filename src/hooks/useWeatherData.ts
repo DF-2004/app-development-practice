@@ -7,6 +7,7 @@ import {IWeatherData, WEEKDAY} from "@/components/types";
 export function useWeatherData() : IWeatherData{
     return {
         cityName: "Düsseldorf",
+        isCurrentLocation: true,
         forecast: [{
             description: "Sunny",
             iconUrl: "http://openweathermap.org/img/wn/01d@2x.png",

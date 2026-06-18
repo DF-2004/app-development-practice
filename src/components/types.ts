@@ -8,6 +8,7 @@ export interface IDailyWeatherInfo {
 
 export interface IWeatherData {
     cityName: string,
+    isCurrentLocation: boolean,
     forecast: IDailyWeatherInfo[]
 }
 

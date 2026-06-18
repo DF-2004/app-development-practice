@@ -50,11 +50,13 @@ export default function Index() {
                 </Text>
             </View>
 
-            <View style={styles.gridItem1} >
+            <View style={{...styles.gridItem1, alignItems: 'stretch'}} >
                 <FlatList
                     data={weatherData.forecast}
                     renderItem={({item}) => <SmallWeatherItem weatherData={item} />}
                     keyExtractor={item => item.weekDay + 'forecast'}
+                    contentContainerStyle={styles.forecastList}
+                    showsVerticalScrollIndicator={false}
                 />
             </View>
         </SafeAreaView>

@@ -2,6 +2,7 @@ import {Text, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {useWeatherData} from "@/hooks/useWeatherData";
 import {Image} from 'expo-image';
+import {WEEKDAY} from "@/components/types";
 
 export default function Index() {
     const weatherData = useWeatherData();
@@ -16,7 +17,7 @@ export default function Index() {
                 source={weatherData.forecast[0].iconUrl}
             />
             <Text>{weatherData.forecast[0].temperature}</Text>
-            <Text>{weatherData.forecast[0].weekDay}</Text>
+            <Text>{WEEKDAY[weatherData.forecast[0].weekDay]}</Text>
         </SafeAreaView>
     );
 }

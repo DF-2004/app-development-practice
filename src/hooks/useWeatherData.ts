@@ -9,22 +9,22 @@ export function useWeatherData() : IWeatherData{
         cityName: "Düsseldorf",
         forecast: [{
             description: "Sunny",
-            iconUrl: "tbd",
+            iconUrl: "http://openweathermap.org/img/wn/01d@2x.png",
             temperature: 20,
             weekDay: WEEKDAY.MO
         },{
             description: "Sunny",
-            iconUrl: "tbd",
+            iconUrl: "http://openweathermap.org/img/wn/01d@2x.png",
             temperature: 22,
             weekDay: WEEKDAY.DI
         },{
             description: "Rain",
-            iconUrl: "tbd",
+            iconUrl: "http://openweathermap.org/img/wn/10d@2x.png",
             temperature: 19,
             weekDay: WEEKDAY.MI
         },{
             description: "Cloudy",
-            iconUrl: "tbd",
+            iconUrl: "http://openweathermap.org/img/wn/03d@2x.png",
             temperature: 16,
             weekDay: WEEKDAY.DO
         }]

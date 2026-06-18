@@ -11,25 +11,31 @@ export default function Index() {
     return (
         <SafeAreaView style={styles.gridColumn}>
             <View style={styles.gridItem1}>
-                <Text>{weatherData.cityName}</Text>
+                <Text style={styles.cityText}>
+                    {weatherData.cityName}
+                </Text>
 
-                <Text>{weatherData.forecast[0].description}</Text>
+                <Text style={styles.descriptionText}>
+                    {weatherData.forecast[0].description}
+                </Text>
 
                 <View style={styles.gridRow}>
                     <View style={styles.gridItem1}>
                         <Image
-                            contentFit="cover"
+                            contentFit="contain"
                             style={styles.weatherIcon}
                             source={weatherData.forecast[0].iconUrl}
                         />
                     </View>
 
                     <View style={styles.gridItem1}>
-                        <Text>{weatherData.forecast[0].temperature}</Text>
+                        <Text style={styles.temperatureText}>
+                            {Math.round(weatherData.forecast[0].temperature)}°
+                        </Text>
                     </View>
                 </View>
 
-                <Text>
+                <Text style={styles.weekDayText}>
                     {WEEKDAY[weatherData.forecast[0].weekDay]}
                 </Text>
             </View>

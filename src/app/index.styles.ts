@@ -3,23 +3,50 @@ export
 const styles = StyleSheet.create({
     gridColumn: {
         flex: 1,
-        flexDirection: "column",
+        backgroundColor: "#F5F7FA",
     },
+
     gridRow: {
+        flex: 2,
         flexDirection: "row",
-        width: "100%",
-        justifyContent: "center",
-        alignItems: "center",
     },
+
     gridItem1: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
     },
-    weatherIcon: {
-        width: 100,
-        height: 100,
+
+    cityText: {
+        paddingTop: 30,
+        fontSize: 34,
+        fontWeight: "700",
+        color: "#0f3060",
     },
 
+    descriptionText: {
+        marginTop: 4,
+        fontSize: 25,
+        color: "#b5c2dc",
+        textTransform: "capitalize",
+    },
+
+    temperatureText: {
+        fontSize: 72,
+        fontWeight: "400",
+        color: "#05266a",
+    },
+
+    weekDayText: {
+        paddingBottom: 20,
+        fontSize: 22,
+        fontWeight: "500",
+        color: "#8699b3",
+    },
+
+    weatherIcon: {
+        width: 140,
+        height: 140,
+    },
 
 });

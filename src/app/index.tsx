@@ -1,9 +1,10 @@
-import {  Text, View } from "react-native";
+import {FlatList, Text, View} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useWeatherData } from "@/hooks/useWeatherData";
 import { Image } from "expo-image";
 import { WEEKDAY } from "@/components/types";
 import {styles} from "@/app/index.styles";
+import {SmallWeatherItem} from "@/components/SmallWeatherItem";
 
 export default function Index() {
     const weatherData = useWeatherData();
@@ -49,7 +50,13 @@ export default function Index() {
                 </Text>
             </View>
 
-            <View style={styles.gridItem1} />
+            <View style={styles.gridItem1} >
+                <FlatList
+                    data={weatherData.forecast}
+                    renderItem={({item}) => <SmallWeatherItem weatherData={item} />}
+                    keyExtractor={item => item.weekDay + 'forecast'}
+                />
+            </View>
         </SafeAreaView>
     );
 }

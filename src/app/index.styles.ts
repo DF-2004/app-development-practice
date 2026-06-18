@@ -7,8 +7,10 @@ const styles = StyleSheet.create({
     },
 
     gridRow: {
-        flex: 2,
+        flex: 1,
         flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
     },
 
     gridItem1: {
@@ -22,6 +24,12 @@ const styles = StyleSheet.create({
         fontSize: 34,
         fontWeight: "700",
         color: "#0f3060",
+    },
+    locationIcon: {
+        marginTop: 30,
+        width: 28,
+        height: 28,
+        marginRight: 8,
     },
 
     descriptionText: {

@@ -11,9 +11,18 @@ export default function Index() {
     return (
         <SafeAreaView style={styles.gridColumn}>
             <View style={styles.gridItem1}>
-                <Text style={styles.cityText}>
-                    {weatherData.cityName}
-                </Text>
+                <View style={styles.gridRow}>
+                    {weatherData.isCurrentLocation &&
+                        <Image
+                            source={require("@/assets/icons/location.svg")}
+                            contentFit="contain"
+                            style={styles.locationIcon}
+                        />}
+
+                    <Text style={styles.cityText}>
+                        {weatherData.cityName}
+                    </Text>
+                </View>
 
                 <Text style={styles.descriptionText}>
                     {weatherData.forecast[0].description}

@@ -1,4 +1,10 @@
 import {StyleSheet} from 'react-native';
+import { Dimensions } from "react-native";
+
+const { width } = Dimensions.get("window");
+
+const baseFontSize = width * 0.05;
+const baseIconSize = width * 0.4;
 export
 const styles = StyleSheet.create({
     gridColumn: {
@@ -21,40 +27,40 @@ const styles = StyleSheet.create({
 
     cityText: {
         paddingTop: 30,
-        fontSize: 34,
+        fontSize: baseFontSize + 10,
         fontWeight: "700",
         color: "#0f3060",
     },
     locationIcon: {
         marginTop: 30,
-        width: 28,
-        height: 28,
+        width: baseIconSize * 0.25,
+        height: baseIconSize * 0.25,
         marginRight: 8,
     },
 
     descriptionText: {
         marginTop: 4,
-        fontSize: 25,
+        fontSize: baseFontSize,
         color: "#b5c2dc",
         textTransform: "capitalize",
     },
 
     temperatureText: {
-        fontSize: 72,
+        fontSize: baseFontSize + 47,
         fontWeight: "400",
         color: "#05266a",
     },
 
     weekDayText: {
         paddingBottom: 20,
-        fontSize: 22,
+        fontSize: baseFontSize,
         fontWeight: "500",
         color: "#8699b3",
     },
 
     weatherIcon: {
-        width: 140,
-        height: 140,
+        width: baseIconSize,
+        height: baseIconSize,
     },
     forecastList: {
         padding: 12,

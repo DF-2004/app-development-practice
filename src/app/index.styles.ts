@@ -3,8 +3,8 @@ import { Dimensions } from "react-native";
 
 const { width } = Dimensions.get("window");
 
-const baseFontSize = width * 0.05;
-const baseIconSize = width * 0.4;
+const baseFontSize = width * 0.05 > 30 ? 30 : width * 0.05;
+const baseIconSize = width * 0.4 > 150 ? 150 : width * 0.4;
 export
 const styles = StyleSheet.create({
     gridColumn: {

@@ -1,10 +1,11 @@
 import { StyleSheet } from 'react-native';
 import { Dimensions } from "react-native";
 
-const { width } = Dimensions.get("window");
+const { width, height } = Dimensions.get("window");
 
-const baseFontSize = width * 0.05;
-const baseIconSize = width * 0.1;
+const baseFontSize = width * 0.05 > 30 ? 30 : width * 0.05;
+const baseIconSize = width * 0.1 > 150 ? 150 : width * 0.1;
+const basePaddingHeight = height * 0.02;
 export const styles = StyleSheet.create({
     card: {
         flexDirection: "row",
@@ -14,8 +15,8 @@ export const styles = StyleSheet.create({
         backgroundColor: "white",
         borderRadius: 12,
         paddingHorizontal: 16,
-        paddingVertical: 20,
-        marginBottom: 8,
+        paddingVertical: basePaddingHeight,
+        marginBottom: basePaddingHeight *0.4,
     },
 
     weekDay: {

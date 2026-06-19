@@ -1,10 +1,38 @@
 import {ILocation} from "@/hooks/types";
-const DEFAULT_LOCATION: ILocation = {
-    cityName: "Düsseldorf",
-    latitude: 51.2232,
-    longitude: 6.7793
-};
+import * as Device from 'expo-device';
+import { useState, useEffect } from 'react';
+import { Platform, Text, View, StyleSheet } from 'react-native';
+import {getCurrentPositionAsync, LocationObject, requestForegroundPermissionsAsync,} from "expo-location";
 
-export function useLocation(): ILocation {
-    return DEFAULT_LOCATION;
+export function useLocation(): ILocation | null {
+    const [location, setLocation] = useState<ILocation | null>(null);
+    const [errorMsg, setErrorMsg] = useState<string | null>(null);
+    const getCurrentLocation = async ()=>  {
+        if (Platform.OS === 'android' && !Device.isDevice) {
+            setErrorMsg(
+                'This will not work on Snack in an Android Emulator. Try it on your device!'
+            );
+            return;
+        }
+        let { status } = await requestForegroundPermissionsAsync();
+        if (status !== 'granted') {
+            setErrorMsg('Permission to access location was denied');
+            return;
+        }
+
+        let location = await getCurrentPositionAsync({});
+        const locationFormatted :ILocation = {
+            longitude: location.coords.longitude,
+            latitude:location.coords.latitude,
+            cityName:'Düsseldorf',
+        }
+        setLocation(locationFormatted);
+    }
+    useEffect(() => {
+        getCurrentLocation();
+        console.log(errorMsg);
+    }, []);
+
+  return location;
 }
+

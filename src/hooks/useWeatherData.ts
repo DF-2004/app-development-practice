@@ -1,8 +1,9 @@
 import {IDailyWeatherInfo, IWeatherData, WEEKDAY} from "@/components/types";
 import {useLocation} from "@/hooks/useLocation";
-import {ILocation} from "@/hooks/types";
+import {ILocation, WeatherCodeMap} from "@/hooks/types";
 import buildUrl from "build-url-ts";
 import {useEffect, useState} from "react";
+import weatherCodesJson from '@/assets/wmoCodes.json';
 
 /**
  * This function provides an object with weather data.
@@ -44,23 +45,47 @@ interface IOpenMeteoForecast {
     daily: IOpenMeteoDailyForecast
 }
 
+
 function transformApiDataToWeatherData(apiData: IOpenMeteoForecast, location: ILocation): IWeatherData {
     const dailyData = apiData.daily;
     const dailyForecasts: IDailyWeatherInfo[] =
-        dailyData?.time.map((date, index) => ({
-            temperature: dailyData.temperature_2m_max[index],
-            weekDay: getWeekDayForDate(date),
-            iconUrl: '',
-            description: ''
-        }));
+        dailyData?.time.map((_, index) => dataToWeatherInfo(dailyData, index));
     return {
         cityName: location.cityName, forecast: dailyForecasts, isCurrentLocation: true
     }
 }
 
+function dataToWeatherInfo(dailyData: IOpenMeteoDailyForecast, index: number) {
+    const wmoCodeData = getWmoCodeData(dailyData.weather_code[index]);
+    return {
+        temperature: dailyData.temperature_2m_max[index],
+        weekDay: getWeekDayForDate(dailyData.time[index]),
+        iconUrl: wmoCodeData.image,
+        description: wmoCodeData.description
+    };
+}
+
 function getWeekDayForDate(dateStr: string) {
     const date = new Date(dateStr);
     return date.getDay();
+}
+
+
+const weatherCodes = weatherCodesJson as WeatherCodeMap;
+
+function getWmoCodeData(wmoCode: number, isNight = false) {
+    const weatherInfo = weatherCodes[wmoCode];
+
+    if (!weatherInfo) {
+        return {
+            description: 'Unknown',
+            image: ''
+        };
+    }
+
+    return isNight
+        ? weatherInfo.night
+        : weatherInfo.day;
 }
 
 function getWeatherDataUrl(location: ILocation): string {

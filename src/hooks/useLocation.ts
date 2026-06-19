@@ -1,8 +1,8 @@
 import {ILocation} from "@/hooks/types";
 import * as Device from 'expo-device';
 import { useState, useEffect } from 'react';
-import { Platform, Text, View, StyleSheet } from 'react-native';
-import {getCurrentPositionAsync, LocationObject, requestForegroundPermissionsAsync,} from "expo-location";
+import { Platform } from 'react-native';
+import {getCurrentPositionAsync, requestForegroundPermissionsAsync,} from "expo-location";
 
 export function useLocation(): ILocation | null {
     const [location, setLocation] = useState<ILocation | null>(null);

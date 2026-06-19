@@ -1,4 +1,4 @@
-import {IDailyWeatherInfo, IWeatherData, WEEKDAY} from "@/components/types";
+import {IDailyWeatherInfo, IWeatherData} from "@/components/types";
 import {useLocation} from "@/hooks/useLocation";
 import {ILocation, WeatherCodeMap} from "@/hooks/types";
 import buildUrl from "build-url-ts";

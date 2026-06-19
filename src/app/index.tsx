@@ -53,7 +53,7 @@ export default function Index() {
 
             <View style={{...styles.gridItem1, alignItems: 'stretch'}}>
                 <FlatList
-                    data={weatherData.forecast}
+                    data={weatherData.forecast.slice(1)}
                     renderItem={({item}) => <SmallWeatherItem weatherData={item}/>}
                     keyExtractor={item => item.weekDay + 'forecast'}
                     contentContainerStyle={styles.forecastList}

@@ -8,9 +8,10 @@ import {SmallWeatherItem} from "@/components/SmallWeatherItem";
 
 export default function Index() {
     const weatherData = useWeatherData();
+    if (!weatherData) {return <></>}
 
     return (
-        <SafeAreaView style={styles.gridColumn}>
+       (<SafeAreaView style={styles.gridColumn}>
             <View style={styles.gridItem1}>
                 <View style={styles.gridRow}>
                     {weatherData.isCurrentLocation &&
@@ -50,15 +51,15 @@ export default function Index() {
                 </Text>
             </View>
 
-            <View style={{...styles.gridItem1, alignItems: 'stretch'}} >
+            <View style={{...styles.gridItem1, alignItems: 'stretch'}}>
                 <FlatList
                     data={weatherData.forecast}
-                    renderItem={({item}) => <SmallWeatherItem weatherData={item} />}
+                    renderItem={({item}) => <SmallWeatherItem weatherData={item}/>}
                     keyExtractor={item => item.weekDay + 'forecast'}
                     contentContainerStyle={styles.forecastList}
                     showsVerticalScrollIndicator={false}
                 />
             </View>
-        </SafeAreaView>
+        </SafeAreaView>)
     );
 }

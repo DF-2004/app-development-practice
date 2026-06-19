@@ -7,7 +7,6 @@ import weatherCodesJson from '@/assets/wmoCodes.json';
 
 /**
  * This function provides an object with weather data.
- * Currently, mock data is provided, this will be changed later on.
  */
 export function useWeatherData() {
     const location = useLocation();

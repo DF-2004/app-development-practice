@@ -3,3 +3,4 @@ export interface ILocation {
     longitude: number;
     cityName: string;
 }
+

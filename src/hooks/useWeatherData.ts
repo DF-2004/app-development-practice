@@ -1,9 +1,8 @@
-import {IWeatherData, WEEKDAY} from "@/components/types";
+import {IDailyWeatherInfo, IWeatherData, WEEKDAY} from "@/components/types";
 import {useLocation} from "@/hooks/useLocation";
 import {ILocation} from "@/hooks/types";
 import buildUrl from "build-url-ts";
 import {useEffect, useState} from "react";
-
 
 /**
  * This function provides an object with weather data.
@@ -11,16 +10,16 @@ import {useEffect, useState} from "react";
  */
 export function useWeatherData() {
     const location = useLocation();
-    const [weatherData, setWeatherData] = useState<IWeatherData|null>(null);
+    const [weatherData, setWeatherData] = useState<IWeatherData | null>(null);
 
-    const fetchWeatherData = async(location:ILocation)=> {
-        const apiUrl =  getWeatherDataUrl(location);
+    const fetchWeatherData = async (location: ILocation) => {
+        const apiUrl = getWeatherDataUrl(location);
         console.log(apiUrl);
         const response = await fetch(apiUrl)
-        if(response.ok){
+        if (response.ok) {
             const apiData = await response.json();
             console.log(apiData);
-            const data = transformApiDataToWeatherData(apiData)
+            const data = transformApiDataToWeatherData(apiData, location)
             setWeatherData(data);
         }
     }
@@ -34,44 +33,45 @@ export function useWeatherData() {
     return weatherData;
 }
 
-function transformApiDataToWeatherData(apiData: any):IWeatherData {
-return  {
-    cityName: "Düsseldorf",
-    isCurrentLocation: true,
-    forecast: [{
-        description: "Sunny",
-        iconUrl: "http://openweathermap.org/img/wn/01d@2x.png",
-        temperature: 20,
-        weekDay: WEEKDAY.MO
-    },{
-        description: "Sunny",
-        iconUrl: "http://openweathermap.org/img/wn/01d@2x.png",
-        temperature: 22,
-        weekDay: WEEKDAY.DI
-    },{
-        description: "Rain",
-        iconUrl: "http://openweathermap.org/img/wn/10d@2x.png",
-        temperature: 19,
-        weekDay: WEEKDAY.MI
-    },{
-        description: "Cloudy",
-        iconUrl: "http://openweathermap.org/img/wn/03d@2x.png",
-        temperature: 16,
-        weekDay: WEEKDAY.DO
-    }]
-
+interface IOpenMeteoDailyForecast {
+    time: string[];
+    weather_code: number[];
+    temperature_2m_max: number[];
+    temperature_2m_min: number[];
 }
+
+interface IOpenMeteoForecast {
+    daily: IOpenMeteoDailyForecast
+}
+
+function transformApiDataToWeatherData(apiData: IOpenMeteoForecast, location: ILocation): IWeatherData {
+    const dailyData = apiData.daily;
+    const dailyForecasts: IDailyWeatherInfo[] =
+        dailyData?.time.map((date, index) => ({
+            temperature: dailyData.temperature_2m_max[index],
+            weekDay: getWeekDayForDate(date),
+            iconUrl: '',
+            description: ''
+        }));
+    return {
+        cityName: location.cityName, forecast: dailyForecasts, isCurrentLocation: true
+    }
+}
+
+function getWeekDayForDate(dateStr: string) {
+    const date = new Date(dateStr);
+    return date.getDay();
 }
 
 function getWeatherDataUrl(location: ILocation): string {
     return buildUrl('https://api.open-meteo.com', {
-            path: 'v1/forecast',
-            queryParams: {
-                latitude: location.latitude,
-                longitude: location.longitude,
-                daily: ['weather_code', 'temperature_2m_max', 'temperature_2m_min'],
-                models: 'icon_seamless',
-                timezone: 'Europe/Berlin'
-            }
-        });
+        path: 'v1/forecast',
+        queryParams: {
+            latitude: location.latitude,
+            longitude: location.longitude,
+            daily: ['weather_code', 'temperature_2m_max', 'temperature_2m_min'],
+            models: 'icon_seamless',
+            timezone: 'Europe/Berlin'
+        }
+    });
 }

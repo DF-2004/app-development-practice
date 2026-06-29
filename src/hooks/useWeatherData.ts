@@ -50,7 +50,7 @@ function transformApiDataToWeatherData(apiData: IOpenMeteoForecast, location: IL
     const dailyForecasts: IDailyWeatherInfo[] =
         dailyData?.time.map((_, index) => dataToWeatherInfo(dailyData, index));
     return {
-        cityName: location.cityName, forecast: dailyForecasts, isCurrentLocation: true
+        cityName: location.cityName, forecast: dailyForecasts, isCurrentLocation: location.isCurrentLocation
     }
 }
 

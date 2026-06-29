@@ -2,6 +2,7 @@ export interface ILocation {
     latitude: number;
     longitude: number;
     cityName: string;
+    isCurrentLocation: boolean;
 }
 
 export interface IWeatherCodeInfo {
@@ -16,3 +17,7 @@ export interface IWeatherCodeInfo {
 }
 
 export type WeatherCodeMap = Record<number, IWeatherCodeInfo>;
+
+export interface ISettings {
+    additionalLocations: ILocation[] ;
+}

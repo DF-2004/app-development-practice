@@ -25,6 +25,7 @@ export function useLocation(): ILocation | null {
             longitude: location.coords.longitude,
             latitude:location.coords.latitude,
             cityName:'Düsseldorf',
+            isCurrentLocation: true
         }
         setLocation(locationFormatted);
     }

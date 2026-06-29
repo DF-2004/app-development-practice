@@ -1,6 +1,7 @@
 import { Stack, router } from "expo-router";
 import { Image } from "expo-image";
-import {Button} from "react-native";
+import {Button, Pressable} from "react-native";
+import {Settings2} from "lucide-react-native";
 
 export default function RootLayout() {
   return (
@@ -10,10 +11,9 @@ export default function RootLayout() {
             options={{
               title: "Home",
               headerRight: () => (
-                  <Button
-                      title="Settings"
-                      onPress={() => router.push("/settings")}
-                  />
+                  <Pressable style={{marginRight:20}} onPress={() => router.push("/settings")}>
+                      <Settings2></Settings2>
+                  </Pressable>
               ),
             }}
         />

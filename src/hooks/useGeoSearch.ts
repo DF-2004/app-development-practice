@@ -8,6 +8,7 @@ function getGeoSearchUrl(searchTerm: string): string {
             language: 'en',
             name: searchTerm,
             format: 'json',
+            count: 10
         }
     });
 }
@@ -23,8 +24,7 @@ function transformApiDataToLocations(apiData: any):ILocation[] {
 
 export function useGeoSearch() {
 
-    const fetchGeoResults
-        = async (query:string ) => {
+    return async (query: string) => {
         const apiUrl = getGeoSearchUrl(query);
         console.log(apiUrl);
         const response = await fetch(apiUrl)
@@ -35,8 +35,5 @@ export function useGeoSearch() {
             return data;
         }
         return []
-    }
-
-
-    return fetchGeoResults;
+    };
 }

@@ -1,17 +1,42 @@
 import {ILocation} from "@/hooks/types";
+import buildUrl from "build-url-ts";
+
+function getGeoSearchUrl(searchTerm: string): string {
+    return buildUrl('https://geocoding-api.open-meteo.com', {
+        path: 'v1/search',
+        queryParams: {
+            language: 'en',
+            name: searchTerm,
+            format: 'json',
+        }
+    });
+}
+
+function transformApiDataToLocations(apiData: any):ILocation[] {
+    return apiData.results.map( (item: any)=> { return {
+        cityName: item.name + ', ' + item.country,
+        latitude: item.latitude,
+        longitude: item.longitude,
+        isCurrentLocation: false
+    }})
+}
 
 export function useGeoSearch() {
-    return (q: string): ILocation[] => {
-        return [{
-            "cityName": "Berlin",
-            "latitude": 52.52437,
-            "longitude": 13.41053,
-            isCurrentLocation: false
-        }, {
-            "cityName": "Duisburg",
-            "latitude": 51.43247,
-            "longitude": 6.76516,
-            isCurrentLocation: false
-        }];
-    };
+
+    const fetchGeoResults
+        = async (query:string ) => {
+        const apiUrl = getGeoSearchUrl(query);
+        console.log(apiUrl);
+        const response = await fetch(apiUrl)
+        if (response.ok) {
+            const apiData = await response.json();
+            const data = transformApiDataToLocations(apiData);
+            console.log(data)
+            return data;
+        }
+        return []
+    }
+
+
+    return fetchGeoResults;
 }

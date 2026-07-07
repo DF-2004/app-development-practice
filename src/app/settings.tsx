@@ -1,5 +1,5 @@
 import {SafeAreaView} from "react-native-safe-area-context";
-import {Button, FlatList, Pressable, Text, TextInput, View} from "react-native";
+import {Button, FlatList, Pressable, ScrollView, Text, TextInput, View} from "react-native";
 import {useSettings} from "@/hooks/useSettings";
 import {useState} from "react";
 import {ILocation} from "@/hooks/types";
@@ -30,15 +30,19 @@ export default function Settings() {
         setResults([]);
     };
 
-    const searchCities = () => {
+    const searchCities = async () => {
         if (search && search.length > 2) {
-            const searchResults = getLocations(search);
+            const searchResults = await getLocations(search);
             setResults(searchResults);
         }
     }
 
     return (
         (<SafeAreaView style={styles.container}>
+            <ScrollView
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.scrollContent}
+            >
             <Text style={styles.title}>Locations</Text>
             <View style={styles.locationsContainer}>
                 <View key={'current'} style={styles.locationCard}>
@@ -87,6 +91,7 @@ export default function Settings() {
                     />
                 )}
             </View>
+            </ScrollView>
         </SafeAreaView>)
     );
 }

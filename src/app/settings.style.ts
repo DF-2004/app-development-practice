@@ -39,6 +39,8 @@ export const styles = StyleSheet.create({
     },
     inputContainer: {
         marginBottom: 16,
+    },scrollContent: {
+        paddingBottom: 40,
     },
     input: {
         backgroundColor: "#FFFFFF",

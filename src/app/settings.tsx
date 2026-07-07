@@ -1,23 +1,42 @@
 import {SafeAreaView} from "react-native-safe-area-context";
-import {Button, Text, TextInput, View} from "react-native";
+import {Button, FlatList, Pressable, Text, TextInput, View} from "react-native";
 import {useSettings} from "@/hooks/useSettings";
 import {useState} from "react";
 import {ILocation} from "@/hooks/types";
 import styles from "@/app/settings.style";
+import {useGeoSearch} from "@/hooks/useGeoSearch";
 
 export default function Settings() {
     const [settings, setSettings] = useSettings();
-    const [newCity, setCity] = useState<string>("");
-    const addCityToSettings = async () => {
-        const newLocation: ILocation = {
-            cityName: newCity,
-            longitude: 0,
-            latitude: 0,
-            isCurrentLocation: false,
+    const [search, setSearch] = useState("");
+    const [results, setResults] = useState<ILocation[]>([]);
+    const getLocations = useGeoSearch();
+
+    const addCity = (city: ILocation) => {
+        const exists = settings.additionalLocations.some(
+            (item) =>
+                item.cityName === city.cityName &&
+                item.longitude === city.longitude &&
+                item.latitude === city.latitude
+        );
+        if (exists) return;
+
+        setSettings({
+            ...settings,
+            additionalLocations: [...settings.additionalLocations, city],
+        });
+
+        setSearch("");
+        setResults([]);
+    };
+
+    const searchCities = () => {
+        if (search && search.length > 2) {
+            const searchResults = getLocations(search);
+            setResults(searchResults);
         }
-        await setSettings({additionalLocations: [...settings.additionalLocations, newLocation]});
-        setCity("")
     }
+
     return (
         (<SafeAreaView style={styles.container}>
             <Text style={styles.title}>Locations</Text>
@@ -32,20 +51,41 @@ export default function Settings() {
                 ))}
             </View>
 
-            <View style={styles.inputContainer}>
-                <TextInput
-                    style={styles.input}
-                    placeholder="Enter city"
-                    value={newCity}
-                    onChangeText={setCity}
-                />
-            </View>
+            {/* Suche */}
+            <View style={styles.searchCard}>
+                <Text style={styles.sectionTitle}>Add Location</Text>
 
-            <View style={styles.buttonContainer}>
-                <Button
-                    title="Add City"
-                    onPress={addCityToSettings}
+                <TextInput
+                    style={styles.searchInput}
+                    value={search}
+                    onChangeText={setSearch}
+                    placeholder="Search for a city..."
+                    placeholderTextColor="#999"
                 />
+
+                <Pressable style={styles.searchButton} onPress={searchCities}>
+                    <Text style={styles.searchButtonText}>Search</Text>
+                </Pressable>
+
+                {results.length > 0 && (
+                    <FlatList
+                        style={styles.resultsList}
+                        data={results}
+                        keyExtractor={(_, index) => `result-${index}`}
+                        renderItem={({ item }) => (
+                            <Pressable
+                                style={styles.resultCard}
+                                onPress={() => addCity(item)}
+                            >
+                                <View>
+                                    <Text style={styles.locationText}>{item.cityName}</Text>
+                                </View>
+
+                                <Text style={styles.addText}>＋</Text>
+                            </Pressable>
+                        )}
+                    />
+                )}
             </View>
         </SafeAreaView>)
     );

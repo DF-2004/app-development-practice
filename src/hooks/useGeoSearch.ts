@@ -14,12 +14,12 @@ function getGeoSearchUrl(searchTerm: string): string {
 }
 
 function transformApiDataToLocations(apiData: any):ILocation[] {
-    return apiData.results.map( (item: any)=> { return {
+    return apiData.results ? apiData.results.map( (item: any)=> { return {
         cityName: item.name + ', ' + item.country,
         latitude: item.latitude,
         longitude: item.longitude,
         isCurrentLocation: false
-    }})
+    }}) : [];
 }
 
 export function useGeoSearch() {

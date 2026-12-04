@@ -17,7 +17,7 @@ console.log('Hello World')
 7. Baue das script mit `npx tsc`. 
     - Was passiert? 
     - Wie kann man die Ausgabe mit der tsconfig ändern?
-8. Führe das Skript über `node src/indext.js` aus
+8. Führe das Skript über `node src/index.js` aus
 9. Führe das Skript mit `npx tsx src/index.ts` aus
 
 ### Fehlerquellen

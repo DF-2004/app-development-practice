@@ -1,0 +1,217 @@
+import { Text, View, Image, TouchableOpacity } from "react-native";
+
+export default function Index() {
+  return (
+    <View style={{
+      flex: 1,  
+      alignItems: "center",
+      justifyContent: "center",
+      flexDirection: "row",
+    }}>
+      <View
+        style={{
+          backgroundColor: "white",
+          padding: 12,
+          flexDirection: "column",
+          borderRadius: 10,
+          margin: 10,
+        }}
+      >
+        <Image
+          source={{
+            uri: "https://i.pinimg.com/736x/24/2e/b2/242eb23bc0ee187a742bf71ddf298ed9.jpg",
+          }}
+          style={{
+            width: 60,
+            height: 60,
+            borderRadius: 30,
+            marginRight: 12,
+          }}
+        />
+
+        <View style={{ flex: 1 }}>
+          <Text
+            style={{
+              fontSize: 20,
+              fontWeight: "bold",
+              marginBottom: 8,
+            }}
+          >
+            George Guide
+          </Text>
+
+          <Text style={{ color: "#808080" }}>Interests</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 10 }}>
+            <View
+              style={{
+                backgroundColor: "#ECECEC",
+                borderRadius: 20,
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+                marginRight: 6,
+                marginTop: 4,
+              }}
+            >
+              <Text>Baking</Text>
+            </View>
+
+            <View
+              style={{
+                backgroundColor: "#ECECEC",
+                borderRadius: 20,
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+                marginRight: 6,
+                marginTop: 4,
+              }}
+            >
+              <Text>Animals</Text>
+            </View>
+          </View>
+
+          <Text style={{ color: "#808080" }}>Skills</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+            <View
+              style={{
+                backgroundColor: "#ECECEC",
+                borderRadius: 20,
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+                marginRight: 6,
+                marginTop: 4,
+              }}
+            >
+              <Text>Windows</Text>
+            </View>
+
+            <View
+              style={{
+                backgroundColor: "#ECECEC",
+                borderRadius: 20,
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+                marginRight: 6,
+                marginTop: 4,
+              }}
+            >
+              <Text>GPOs</Text>
+            </View>
+          </View>
+        </View>
+        <TouchableOpacity
+          style={{
+            backgroundColor: "#4F46E5",
+            padding: 10,
+            borderRadius: 8,
+            marginTop: 12,
+          }}>
+          <Text style={{ color: "white", textAlign: "center" }}>
+            Follow
+          </Text>
+        </TouchableOpacity>
+      </View>
+      <View
+        style={{
+          backgroundColor: "white",
+          padding: 12,
+          flexDirection: "column",
+          borderRadius: 10,
+          margin: 10
+        }}
+      >
+        <Image
+          source={{
+            uri: "https://i.pinimg.com/736x/39/c1/5b/39c15b59cdf82e43ee2035425226a284.jpg",
+          }}
+          style={{
+            width: 60,
+            height: 60,
+            borderRadius: 30,
+            marginRight: 12,
+          }}
+        />
+
+        <View style={{ flex: 1 }}>
+          <Text
+            style={{
+              fontSize: 20,
+              fontWeight: "bold",
+              marginBottom: 8,
+            }}
+          >
+            Lisa Loneheart
+          </Text>
+
+          <Text style={{ color: "#808080" }}>Interests</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 10 }}>
+            <View
+              style={{
+                backgroundColor: "#ECECEC",
+                borderRadius: 20,
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+                marginRight: 6,
+                marginTop: 4,
+              }}
+            >
+              <Text>TCG</Text>
+            </View>
+
+            <View
+              style={{
+                backgroundColor: "#ECECEC",
+                borderRadius: 20,
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+                marginRight: 6,
+                marginTop: 4,
+              }}
+            >
+              <Text>Gaming</Text>
+            </View>
+          </View>
+
+          <Text style={{ color: "#808080" }}>Skills</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+            <View
+              style={{
+                backgroundColor: "#ECECEC",
+                borderRadius: 20,
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+                marginRight: 6,
+                marginTop: 4,
+              }}
+            >
+              <Text>Excel</Text>
+            </View>
+
+            <View
+              style={{
+                backgroundColor: "#ECECEC",
+                borderRadius: 20,
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+                marginRight: 6,
+                marginTop: 4,
+              }}
+            >
+              <Text>React</Text>
+            </View>
+          </View>
+        </View>
+        <TouchableOpacity
+          style={{
+            backgroundColor: "#4F46E5",
+            padding: 10,
+            borderRadius: 8,
+            marginTop: 12,
+          }}>
+          <Text style={{ color: "white", textAlign: "center" }}>
+            Follow
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}

@@ -1,25 +1,18 @@
-// https://transform.tools/json-to-typescript
-export interface Movie {
-    Title: string
-    Year: string
-    Rated: string
-    Released: string
-    Runtime: number
-    Poster: string
-    Ratings: Rating[]
-    Metascore: number
-    imdbRating: number
-    Response: boolean
-}
+import { generateMeta, type Movie } from "./movie-utils.js"
 
-export interface Rating {
-    Source: string
-    Value: string
-}
+const SuperMovie: Movie = {
+    Title: "Super",
+    Year: "2010",
+    Rated: "R",
+    Released: "10 Jun 2011",
+    Runtime: 96,
+    Poster: "https://m.media-amazon.com/images/M/MV5BZTUzMDU3NWUtNjdlMy00MGQ3LTk2M2ItNWVhNTlhZjkyMDExXkEyXkFqcGc@._V1_SX300.jpg",
+    Ratings: [
+        { Source: "Internet Movie Database", Value: "6.7/10" }
+    ],
+    Metascore: 50,
+    imdbRating: 6.7,
+    Response: true,
+};
 
-interface MovieWithMetascore extends Movie {
-    id: string,
-    createdAt: Date,
-    updatedAt: Date
-}
-
+console.log(generateMeta(SuperMovie))

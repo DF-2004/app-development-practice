@@ -9,6 +9,15 @@ import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
+
+// #2
+// import { DogProfileFunction } from "@/components/dog-profile-function";
+// #10
+import { DogProfileFunction, DogProfile } from '@/components/dog-profile-function';
+import {View, Text, TextInput, Button, Image} from 'react-native';
+import {useState} from 'react'
+import {useEffect} from 'react'
+
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
     return <ThemedText type="small">use browser devtools</ThemedText>;
@@ -28,20 +37,49 @@ function getDevMenuHint() {
   );
 }
 
+
 export default function HomeScreen() {
+  const dogs: DogProfile[] = [
+    { name: 'Goas', age: 5, breed: 'Yorkshire' },
+    { name: 'Liyue', age: 4, breed: 'Yorkshire' },
+    { name: 'LKRAAASdf', age: 2, breed: 'Yorkshire' },
+  ];
+
+  const [state, setState] = useState<number>(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setState(s => s + 1), 1000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
+      <ThemedView style={styles.container}>
+        <SafeAreaView style={styles.safeArea}>
+          <ThemedView style={styles.heroSection}>
+            <AnimatedIcon />
+            <ThemedText type="title" style={styles.title}>
+              Welcome to{' '}my app
+            </ThemedText>
+
+            {dogs.map((hund) => (
+                <DogProfileFunction key={hund.name} dog={hund} />
+            ))}
+            <DogProfileFunction dog={{ name: 'Crown', age: 4, breed: 'Yorkshire' }} />
+            <DogProfileFunction dog={{ name: 'Lily', age: 5, breed: 'Yorkshire' }} />
+            <DogProfileFunction dog={{ name: '', age: 2, breed: 'Spaniel' }} showAge={false} />
+
+            <ThemedText>Der State ist bei: {state}</ThemedText>
+            <Button title={String(state)} onPress={() => setState(s => s + 1)} />
         </ThemedView>
+
+        <ThemedText>
+
+        </ThemedText>
 
         <ThemedText type="code" style={styles.code}>
           get started
         </ThemedText>
+
 
         <ThemedView type="backgroundElement" style={styles.stepContainer}>
           <HintRow

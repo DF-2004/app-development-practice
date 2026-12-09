@@ -77,8 +77,8 @@ Wenn TypeScript noch ganz neu für dich ist, hole dir hier ein bisschen Hilfe: [
 
 ### Hunde sind auch nur Tiere
 
-1. Erstelle ein Interface `Dog` mit den Attributen `name` (Name), `age` (Alter), `breed` (Rasse) und `neutered` (kastriert). Überlege dir passende Typen.
-2. Erzeuge zwei Objekte vom Typ `Dog`: `dogA` und `dogB`.
+1. Erstelle ein Interface `DogProfile` mit den Attributen `name` (Name), `age` (Alter), `breed` (Rasse) und `neutered` (kastriert). Überlege dir passende Typen.
+2. Erzeuge zwei Objekte vom Typ `DogProfile`: `dogA` und `dogB`.
 3. Füge dem Interface das optionale Attribut `favoriteSnack` (Lieblingssnack) hinzu.
 4. Gegeben ist das Interface `Animal`:
 
@@ -91,13 +91,13 @@ Wenn TypeScript noch ganz neu für dich ist, hole dir hier ein bisschen Hilfe: [
     }
     ```
 
-    Erstelle eine Funktion `dogToAnimal()`, die eine Variable vom Typ `Dog` annimmt und ein entsprechendes Objekt vom Typ `Animal` zurückgibt:
+    Erstelle eine Funktion `dogToAnimal()`, die eine Variable vom Typ `DogProfile` annimmt und ein entsprechendes Objekt vom Typ `Animal` zurückgibt:
     - `species` ist immer `"Hund"`.
     - `favorites` enthält den Lieblingssnack – oder ist ein leeres Array, wenn der Hund keinen hat.
 
     Rufe die Funktion mit `dogA` auf und lass dir das Ergebnis ausgeben.
 5. Lagere die Funktion in eine separate Datei aus (z. B. `src/dog-utils.ts`) und importiere sie in `index.ts`.
-6. Erstelle ein Array mit mehreren `Dog`-Objekten.
+6. Erstelle ein Array mit mehreren `DogProfile`-Objekten.
 7. Erzeuge mit der Funktion `map` ein neues Array, das die dazugehörigen `Animal`-Objekte enthält, und gib alle Objekte über eine `for`-Schleife aus.
 
 ### 🌟 Zusatz: Wohin mit all den Filmen?
@@ -190,7 +190,7 @@ Bevor du mit weiteren Aufgaben anfängst: Setze das Projekt zurück, um einen le
 1. Erstelle eine Funktion (Komponente) mit dem Namen `DogProfile` in einer neuen Datei, die zunächst Folgendes zurückgibt: `<Text>Dog</Text>`
     - Die Datei sollte im Ordner `components` liegen (neben dem Ordner `app`).
 2. Exportiere die Komponente und importiere sie in der `index.tsx`.
-3. Füge drei Instanzen der Komponente auf der Index-Seite ein, sodass auf dem Screen dreimal „Dog“ angezeigt wird.
+3. Füge drei Instanzen der Komponente auf der Index-Seite ein, sodass auf dem Screen dreimal „DogProfile“ angezeigt wird.
 4. Erweitere die Komponente so, dass folgende Props übergeben werden können:
     - `name` (string)
     - `age` (number)
@@ -643,7 +643,7 @@ const houseWithId = {
 Mit `map` lassen sich aus einem Array mehrere Komponenten erzeugen. Jedes Element braucht dabei eine eindeutige Prop `key`, damit React die Elemente unterscheiden kann (sonst erscheint eine Warnung in der Konsole):
 
 ```tsx
-const dogs: Dog[] = [/* … */];
+const dogs: DogProfile[] = [/* … */];
 
 return (
   <View>
@@ -662,7 +662,7 @@ Props kann man direkt in der Parameterliste „auspacken“ (*Destructuring*) un
 
 ```tsx
 interface DogProfileProps {
-  dog: Dog;
+  dog: DogProfile;
   showAge?: boolean;
 }
 
